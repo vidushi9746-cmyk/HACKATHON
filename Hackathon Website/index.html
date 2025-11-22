@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-pomodoro">
+    
+    <button id="theme-btn" class="icon-btn theme-btn" title="Theme Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor" opacity="0.4"/></svg>
+    </button>
+
+    <button id="focus-room-btn" class="icon-btn focus-room-btn" title="Enter Focus Room">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    </button>
+    
+    <button id="todo-btn" class="icon-btn todo-btn" title="To-Do List">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+    </button>
+    
+    <button id="settings-btn" class="icon-btn settings-btn" title="Duration Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    
+    <div class="container">
+        <div class="timer-column">
+            <h1>🍅 Pomodoro Timer</h1>
+            
+            <div id="quote-display" class="quote-display"></div>
+            <div class="timer-modes">
+                <button id="pomodoro-btn" class="active">Pomodoro</button>
+                <button id="short-break-btn">Short Break</button>
+                <button id="long-break-btn">Long Break</button>
+            </div>
+
+            <div class="timer-container"> 
+                <div id="square-progress" class="square-progress"></div>
+                <div id="time-display" class="time-display">25:00</div>
+            </div>
+
+            <div class="controls">
+                <button id="start-stop-btn">Start</button>
+                <button id="reset-btn">Reset</button>
+            </div>
+            
+            <hr>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span id="close-duration-btn" class="close-btn">&times;</span>
+            <h2>⚙️ Duration Settings</h2>
+            
+            <section class="duration-settings">
+                <h3>Durations (Minutes)</h3>
+                <div class="duration-inputs">
+                    <label>Pomodoro: 
+                        <input type="number" id="pomodoro-duration" min="1" max="60" value="25">
+                    </label>
+                    <label>Short Break: 
+                        <input type="number" id="short-break-duration" min="1" max="15" value="5">
+                    </label>
+                    <label>Long Break: 
+                        <input type="number" id="long-break-duration" min="1" max="30" value="15">
+                    </label>
+                </div>
+            </section>
+            
+            <section class="focus-stats">
+              <h3>📈 Focus Stats</h3>
+              <p>Total Focus Time (Pomodoros): <strong id="total-focus-time">0h 0m</strong></p>
+              <button id="reset-stats-btn" class="save-settings-btn" style="background-color: #f39c12;">Reset Stats</button>
+            </section>
+
+            <button id="save-settings-btn" class="save-settings-btn">Save Settings</button>
+        </div>
+    </div>
+    
+    <div id="theme-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span id="close-theme-btn" class="close-btn">&times;</span>
+            <h2>🎨 Theme Selection</h2>
+            
+            <section class="theme-settings">
+                <h3>Choose Theme</h3>
+                <div class="theme-options">
+                    <button id="theme-pomodoro" data-theme="pomodoro" class="theme-option active">
+                        Pomodoro 
+                        <span class="color-sample" style="background-color: #e74c3c;"></span>
+                    </button>
+                    <button id="theme-nature" data-theme="nature" class="theme-option">
+                        Nature
+                        <span class="color-sample" style="background-color: #2ecc71;"></span>
+                    </button>
+                    <button id="theme-library" data-theme="library" class="theme-option">
+                        Library
+                        <span class="color-sample" style="background-color: #9b59b6;"></span>
+                    </button>
+                    <button id="theme-fireplace" data-theme="fireplace" class="theme-option">
+                        Fireplace
+                        <span class="color-sample" style="background-color: #e67e22;"></span>
+                    </button>
+                    <button id="theme-cafe" data-theme="cafe" class="theme-option">
+                        Cafe
+                        <span class="color-sample" style="background-color: #a0522d;"></span>
+                    </button>
+                    <button id="theme-ocean" data-theme="ocean" class="theme-option">
+                        Ocean 
+                        <span class="color-sample" style="background-color: #3498db;"></span>
+                    </button>
+                    <button id="theme-anime" data-theme="anime" class="theme-option">
+                        Anime 
+                        <span class="color-sample" style="background-color: #34495e;"></span>
+                    </button>
+                    <button id="theme-cottage" data-theme="cottage" class="theme-option">
+                        Cottage 
+                        <span class="color-sample" style="background-color: #d35400;"></span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div id="focus-room-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span id="close-focus-room-btn" class="close-btn">&times;</span>
+            <h2>勇 Focus Room</h2>
+            
+            <section class="online-users-section">
+                <h3>Online Focus Buddies (<span id="online-count">0</span>)</h3>
+                <ul id="online-users-list">
+                    </ul>
+            </section>
+        </div>
+    </div>
+    <div id="todo-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>📝 To-Do List</h2>
+            <button id="hide-todo-btn" class="hide-btn">&times;</button>
+        </div>
+        <section class="todo-section">
+            <div class="todo-input-group">
+                <input type="text" id="new-task-input" placeholder="Enter a new task...">
+                <button id="add-task-btn">+</button>
+            </div>
+            <ul id="task-list">
+                </ul>
+        </section>
+    </div>
+
+    <audio id="audio-pomodoro" src="ambient-lofi-study-music-400357.mp3" loop preload="auto"></audio>
+    <audio id="audio-nature" src="nature_audio.mp3" loop preload="auto"></audio>
+    <audio id="audio-library" src="library.mp3" loop preload="auto"></audio>
+    <audio id="audio-fireplace" src="fireplace_audio.mp3" loop preload="auto"></audio>
+    <audio id="audio-cafe" src="lofi-cafe-427593.mp3" loop preload="auto"></audio>
+    <audio id="audio-ocean" src="waves.mp3" loop preload="auto"></audio>
+    <audio id="audio-anime" src="rainy-lofi-city-lofi-music-332746.mp3" loop preload="auto"></audio>
+    <audio id="audio-cottage" src="cottage.mp3" loop preload="auto"></audio>
+    <audio id="alarm-sound" src="alarm.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

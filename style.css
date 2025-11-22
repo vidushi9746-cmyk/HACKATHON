@@ -1,0 +1,516 @@
+/* --- Base Styles --- */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    --primary-color: #e74c3c; 
+    --background-color: #f4f7f6;
+    --text-color: #333;
+    --ring-progress-color: var(--primary-color); 
+    --ring-bg-color: #ecf0f1; 
+    
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.5s;
+
+    /* --- ADDED BACKGROUND IMAGE STYLES --- */
+    /* Assuming a placeholder image for the initial theme */
+    background-image: url('Default.jpeg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed; 
+    position: relative; 
+    z-index: 0; 
+}
+
+/* Optional: Add a semi-transparent overlay to improve text readability */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* Dark semi-transparent overlay */
+    z-index: -1; 
+}
+
+/* UPDATED: Translucent container (50% opacity) */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px; 
+    background: rgba(255, 255, 255, 0.5); /* More translucent white background (50% opacity) */
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+    max-width: 500px; 
+    width: 90%;
+    transition: background-color 0.5s;
+    z-index: 1; 
+}
+
+/* New: General style for top corner icons */
+.icon-btn {
+    position: fixed; 
+    background: rgba(255, 255, 255, 0.9); 
+    border: none;
+    cursor: pointer;
+    color: var(--primary-color);
+    z-index: 100;
+    border-radius: 50%;
+    padding: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.icon-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.icon-btn svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Position the settings button (Top Right) */
+.settings-btn {
+    top: 20px;
+    right: 20px;
+}
+
+/* Position the To-Do button (Top Left) */
+.todo-btn {
+    top: 20px;
+    left: 120px;
+}
+
+/* NEW: Position the Theme button (Next to To-Do) */
+.theme-btn {
+    top: 20px;
+    left: 20px; 
+}
+
+.focus-room-btn{
+    top:20px;
+    left:70px;
+}
+
+
+/* New: Styling for the single main content column */
+.timer-column {
+    text-align: center;
+    width: 100%; 
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    transition: color 0.5s;
+}
+
+/* Quote Display Style (Existing) */
+.quote-display {
+    margin: 10px auto 20px auto; 
+    padding: 15px;
+    font-style: italic;
+    color: #555;
+    font-size: 1.1em;
+    min-height: 50px;
+    max-width: 80%; 
+}
+
+/* Timer Mode Buttons (Existing) */
+.timer-modes button {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.timer-modes button:hover {
+    background-color: #f0f0f0;
+}
+
+.timer-modes .active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.5s;
+}
+
+/* --- Square Timer Container and Progress Bar (Existing) --- */
+.timer-container {
+    position: relative;
+    width: 300px;
+    height: 100px; 
+    margin: 30px auto;
+    background-color: var(--ring-bg-color); 
+    border-radius: 8px; 
+    overflow: hidden; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.square-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%; 
+    background-color: var(--ring-progress-color); 
+    transition: width 1s linear; 
+    z-index: 1; 
+    transform-origin: left;
+    opacity: 0.6; 
+}
+
+.time-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    font-size: 48px;
+    font-weight: bold;
+    color: #2c3e50; 
+    z-index: 2; 
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); 
+}
+
+/* --- Controls (Medium Size and Theme Color) --- */
+.controls button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 30px; /* Medium size padding */
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px; /* Slightly increased font size */
+    transition: background-color 0.3s;
+}
+
+.controls button:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 80%, black); 
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 20px 0;
+}
+
+/* NEW: To-Do Sidebar Styling */
+.sidebar {
+    position: fixed;
+    top: 80px; 
+    left: 20px; 
+    width: 300px;
+    height: auto; 
+    max-height: calc(100vh - 100px); 
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.95); 
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    transform: translateX(-120%); /* Hidden state */
+    transition: transform 0.4s ease-out;
+    overflow-y: auto;
+}
+
+.sidebar.visible {
+    transform: translateX(0); /* Visible state */
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.5em;
+}
+
+.hide-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+/* --- Todo List Styling (Inside Sidebar) --- */
+.todo-section {
+    padding-top: 5px;
+}
+
+.todo-input-group {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.todo-input-group input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px 0 0 8px;
+    font-size: 16px;
+}
+
+.todo-input-group button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 0 8px 8px 0;
+    transition: background-color 0.3s;
+}
+
+.todo-input-group button:hover {
+    background-color: #c0392b; 
+}
+
+#task-list {
+    list-style: none;
+    padding: 0;
+}
+
+#task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: var(--background-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: background-color 0.3s, text-decoration 0.3s;
+}
+
+#task-list li:hover {
+    background-color: #e0e0e0;
+}
+
+#task-list li.completed {
+    background-color: #d1e7dd; 
+}
+
+#task-list li.completed .task-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+}
+
+/* --- Modals (Settings and Theme) --- */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.modal-content {
+    background-color: rgba(255, 255, 255, 0.95); 
+    margin: 10% auto; 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 80%;
+    max-width: 500px; 
+    position: relative;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Theme/Duration Settings Styles */
+.duration-settings h3, .theme-settings h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.duration-inputs label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.duration-inputs input {
+    width: 60px;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-left: 10px;
+    text-align: center;
+}
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap; /* Allows buttons to wrap to next line if screen is small */
+    justify-content: center;
+    gap: 10px;
+}
+
+.theme-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background-color: #f0f0f0;
+    transition: border-color 0.3s;
+}
+
+.theme-option.active {
+    border-color: var(--primary-color);
+    background-color: #fff;
+}
+
+.color-sample {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+}
+
+.save-settings-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.save-settings-btn:hover {
+    background-color: #c0392b;
+}
+
+.online-users-section {
+    padding: 10px 0;
+}
+
+#online-users-list {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+
+#online-users-list li {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.user-status-dot {
+    height: 10px;
+    width: 10px;
+    background-color: #2ecc71; /* Green for online */
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #333;
+}
+
+/* --- Theme Variables (UPDATED with new themes) --- */
+body.theme-pomodoro {
+    --primary-color: #e74c3c; /* Red (Pomodoro) */
+    background-image: url('Default.jpeg');
+}
+
+body.theme-nature {
+    --primary-color: #2ecc71; /* Emerald Green */
+    background-image: url('Nature.jpeg');
+}
+
+body.theme-library {
+    --primary-color: #9b59b6; /* Amethyst Purple */
+    background-image: url('Library.jpeg');
+}
+
+body.theme-fireplace {
+    --primary-color: #e67e22; /* Carrot Orange */
+    background-image: url('Fireplace.jpeg');
+}
+
+body.theme-cafe {
+    --primary-color: #a0522d; /* Sienna/Brown */
+    background-image: url('Cafe.jpeg');
+}
+
+body.theme-ocean {
+    --primary-color: #3498db; /* Blue */
+    background-image: url('Ocean.jpeg');
+}
+body.theme-anime {
+    --primary-color: #34495e; /* Dark Blue-Gray */
+    background-image: url('Anime.jpeg');
+}
+body.theme-cottage {
+    --primary-color: #d35400; /* Dark Orange/Brown */
+    background-image: url('Cottage.jpeg');
+}
